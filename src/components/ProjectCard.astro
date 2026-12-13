@@ -22,6 +22,11 @@ const extraCount = stack.length - visibleStack.length;
 const isLarge = variant === 'large';
 const externalLinks = links.slice(0, 2);
 const linkIcon = (kind: string): 'github' | 'external' => (kind === 'repo' ? 'github' : 'external');
+// La tarjeta ocupa ~600 px en la variante grande y ~300 px en la normal.
+const imageWidths = isLarge ? [400, 600, 800, 1000] : [240, 320, 400, 600];
+const imageSizes = isLarge
+	? '(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw'
+	: '(min-width: 1024px) 300px, (min-width: 768px) 50vw, 100vw';
 ---
 
 <article
@@ -44,8 +49,11 @@ const linkIcon = (kind: string): 'github' | 'external' => (kind === 'repo' ? 'gi
 				formats={['avif', 'webp']}
 				fallbackFormat="webp"
 				layout="constrained"
-				width={isLarge ? 1200 : 800}
-				height={isLarge ? 750 : 500}
+				width={isLarge ? 1000 : 600}
+				height={isLarge ? 625 : 375}
+				widths={imageWidths}
+				sizes={imageSizes}
+				quality={72}
 				loading="lazy"
 				fetchpriority="auto"
 				class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"

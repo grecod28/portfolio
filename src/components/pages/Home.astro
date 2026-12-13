@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import { SITE } from '../../config';
 import { useUI } from '../../i18n/ui';
 import { pagePath, projectsIndexPath, type Locale } from '../../i18n/utils';
-import foto from '../../assets/images/foto_perfil.png';
+import foto from '../../assets/images/foto_perfil.jpg';
 import ProjectCard from '../ProjectCard.astro';
 import SectionHeading from '../SectionHeading.astro';
 import InitiativeSection from '../InitiativeSection.astro';
@@ -89,6 +89,9 @@ const contactPath = pagePath(locale, 'contact');
 					layout="constrained"
 					width={560}
 					height={700}
+					widths={[280, 384, 560, 768]}
+					sizes="(min-width: 768px) 384px, 100vw"
+					quality={80}
 					loading="eager"
 					fetchpriority="high"
 					class="aspect-[4/5] w-full object-cover grayscale-[15%]"

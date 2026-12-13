@@ -34,6 +34,9 @@ const {
 
 const coverImage = getCover(cover);
 const architectureImage = getArchitecture(architecture);
+// El contenido de la ficha no supera los 1248 px (container-page).
+const coverWidths = [640, 800, 1080, 1280, 1600];
+const architectureWidths = [640, 800, 1080, 1280];
 const indexPath = projectsIndexPath(locale);
 const technicalItems = technicalNotes[locale];
 const linkIcon: Record<string, 'github' | 'external'> = {
@@ -102,12 +105,15 @@ const toc = [
 				alt={coverAlt[locale]}
 				formats={['avif', 'webp']}
 				fallbackFormat="webp"
-				layout="full-width"
-				width={1600}
-				height={1000}
+				layout="constrained"
+				width={coverImage.width}
+				height={coverImage.height}
+				widths={coverWidths}
+				sizes="(min-width: 1312px) 1248px, 100vw"
+				quality={78}
 				loading="eager"
 				fetchpriority="high"
-				class="w-full border border-line object-cover"
+				class="w-full border border-line"
 			/>
 			<figcaption class="mt-2 font-mono text-[0.62rem] tracking-wide text-muted uppercase">
 				{coverAlt[locale]}
@@ -216,8 +222,11 @@ const toc = [
 							formats={['avif', 'webp']}
 							fallbackFormat="webp"
 							layout="constrained"
-							width={1600}
-							height={1200}
+							width={architectureImage.width}
+							height={architectureImage.height}
+							widths={architectureWidths}
+							sizes="(min-width: 1024px) 900px, 100vw"
+							quality={82}
 							loading="lazy"
 							class="w-full border border-line bg-surface object-contain"
 						/>
