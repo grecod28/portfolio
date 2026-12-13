@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import { SITE } from '../../config';
 import { useUI } from '../../i18n/ui';
 import { pagePath, type Locale } from '../../i18n/utils';
-import foto from '../../assets/images/foto_perfil.png';
+import foto from '../../assets/images/foto_perfil.jpg';
 import InitiativeSection from '../InitiativeSection.astro';
 import SectionHeading from '../SectionHeading.astro';
 import Icon from '../Icon.astro';
@@ -65,6 +65,9 @@ const isPending = (value: string) => value.includes('TODO');
 					layout="constrained"
 					width={480}
 					height={600}
+					widths={[240, 320, 480, 640]}
+					sizes="(min-width: 640px) 320px, 100vw"
+					quality={80}
 					loading="lazy"
 					class="aspect-[4/5] w-full object-cover grayscale-[15%]"
 				/>
